@@ -1,0 +1,497 @@
+{
+  "name": "Millon Hotel",
+  "progression": [
+    "intro",
+    "early_1",
+    "early_2_refused",
+    "meeting_the_shadow",
+    "slime",
+    "night_desk",
+    "service_decision",
+    ["late_setup_shift", "late_setup_bell", "late_setup_polite"],
+    ["climax_shift", "climax_manager", "climax_checkout"],
+    [
+      "quiet_shift_ending",
+      "refuse_to_disturb_ending",
+      "saw_too_much",
+      "night_clerk_ending",
+      "checked_out_ending",
+      "manager_ending",
+      "inventory_ending"
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "intro_text": "The lobby clock reads 11:20 p.m. Your shift at the Millon Hotel is almost over. In two weeks at the front desk, you have never seen a single cleaner, yet the hotel stays spotless. Once, you watched dirt sink into the carpet and disappear. A bell chimes at the desk. Room 404 is requesting fresh towels again.",
+      "actions": [
+        {
+          "command": "check request log",
+          "result_text": "The request log shows that Room 404 has made the same request every night for the past month.",
+          "requirements": {
+            "flags_not": ["saw_404_repeat_request"]
+          },
+          "effects": {
+            "set_flags": ["saw_404_repeat_request"]
+          }
+        },
+        {
+          "command": "take towels",
+          "result_text": "You grab a fresh stack of towels from the service cabinet.",
+          "requirements": {
+            "flags_not": ["carrying_towels"]
+          },
+          "effects": {
+            "set_flags": ["carrying_towels"]
+          }
+        },
+        {
+          "command": "head to room 404",
+          "result_text": "You leave the desk and head toward the elevator.",
+          "requirements": {
+            "flags_not": ["went_to_404"]
+          },
+          "effects": {
+            "set_flags": ["went_to_404"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "ignore request",
+          "result_text": "You set the request aside and remain at the desk. No one calls again. The rest of the shift passes quietly.",
+          "requirements": {
+            "flags_not": ["went_to_404", "ignored_404"]
+          },
+          "effects": {
+            "set_flags": ["ignored_404"]
+          },
+          "forced_ending": "quiet_shift_ending"
+        }
+      ]
+    },
+    {
+      "id": "early_1",
+      "intro_text": "After entering the elevator, the doors close with a loud thud. It shakily starts to ascend, wobbling forward and backward. The light overhead flickers until dimming completely, leaving you in darkness for several grueling seconds before the elevator doors open and light floods your vision again. Making your way down the hallway you stand in front of room 404. A 'Do Not Disturb' sign hangs from the handle. The light above the door handle is green, meaning it is unlocked. Inside you hear muffles that sound like sobs.",
+      "requirements": {
+        "flags_all": ["went_to_404"],
+        "flags_not": ["ignored_404"]
+      },
+      "actions": [
+        {
+          "command": "enter room",
+          "result_text": "You press the door open with two fingers. Warm damp air spills over your hands. Before your better judgment can catch up, you step inside.",
+          "effects": {
+            "set_flags": ["went_inside_404"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "knock",
+          "result_text": "You knock on the door but do not hear a response. The sobbing continues, now clearer than ever.",
+          "requirements": {
+            "flags_not": ["knocked_before_entering"]
+          },
+          "effects": {
+            "set_flags": ["knocked_before_entering"]
+          }
+        },
+        {
+          "command": "ask permission",
+          "result_text": "You ask if you can come in. The sobbing cuts off so abruptly it feels rehearsed. After a long pause, something knocks once from the other side of the door.",
+          "requirements": {
+            "flags_not": ["asked_to_come_in"]
+          },
+          "effects": {
+            "set_flags": ["asked_to_come_in"]
+          }
+        },
+        {
+          "command": "leave towels",
+          "result_text": "You set the towels down beside the door. When you straighten up, the stack already looks damp, as though the room has breathed on it.",
+          "requirements": {
+            "flags_all": ["carrying_towels"],
+            "flags_not": ["set_down_towels"]
+          },
+          "effects": {
+            "set_flags": ["set_down_towels"],
+            "clear_flags": ["carrying_towels"]
+          }
+        },
+        {
+          "command": "leave",
+          "result_text": "You decide this is above your pay grade and start back toward the elevator.",
+          "effects": {
+            "set_flags": ["didnt_go_inside_404"]
+          },
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "early_2_refused",
+      "intro_text": "You make your way back to the elevator, pressing the button and waiting patiently. Finally, the elevator reaches you and the doors begin to open with a loud screech. The sound of metal on stone pierce your ears as the doors scrape along a brick wall that's been revealed to have taken up the entire inside space. You turn around and see all the doors in the hallways have disappeared. All except for room 404.",
+      "requirements": {
+        "flags_not": ["went_inside_404"]
+      },
+      "actions": [
+        {
+          "command": "go inside",
+          "result_text": "With the rest of the floor erased, entering 404 stops feeling like a choice and starts feeling like geography.",
+          "effects": {
+            "set_flags": ["went_inside_404"],
+            "clear_flags": ["didnt_go_inside_404"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "sit down and do nothing",
+          "result_text": "You respected the occupants wishes to not be disturbed. After a while, the towels are gone, though nothing ever comes out of room 404. At midnight, the elevator opens like normal, and the brick wall is gone.",
+          "forced_ending": "refuse_to_disturb_ending"
+        }
+      ]
+    },
+    {
+      "id": "meeting_the_shadow",
+      "intro_text": "The darkness in the room swallows you. The door to the room closes behind you with a hard thud. As you walk into the room the ground squelches below your feet as they sink into what feels like flesh. As your vision adjusts to the darkness you see the walls glisten like they’re covered in some sticky mucus-like substance. A figure sits in the corner chair, a shadow obscuring their face as they seem to be examining the floor. You stand beside the bed that seems to have a human shape resting beneath the blanket. When you glance back the figure has raised its head. You can’t see its eyes but you can feel its gaze upon you.",
+      "requirements": {
+        "flags_all": ["went_inside_404"]
+      },
+      "actions": [
+        {
+          "command": "assert dominance",
+          "result_text": "You try your best to project confidence as you tell the figure you're from the front desk and have brought the towels they requested. The figure, completely still, seems to tilt its head as if nodding. A second later, something clicks in the walls.",
+          "requirements": {
+            "flags_not": ["asserted_dominance"]
+          },
+          "effects": {
+            "set_flags": ["asserted_dominance"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "leave towels",
+          "result_text": "You slowly set the towels down on the bedside and back away from the figure. Your back reaches for the door and you fumble for the handle, the texture of bloody raw meat greets your hand where the handle should be. You pull your hand away and see it drenched in a thick slime.",
+          "requirements": {
+            "flags_all": ["carrying_towels"],
+            "flags_not": ["set_down_towels"]
+          },
+          "effects": {
+            "set_flags": ["set_down_towels", "got_slime"],
+            "clear_flags": ["carrying_towels"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "say hello",
+          "result_text": "The figure does not respond."
+        },
+        {
+          "command": "offer towels",
+          "result_text": "You hold the towels out in front of you. The figure seems to tilt its head in curiosity. You feel the towels start to dissolve into a thick slime in your hands.The figure continues to stare at you.",
+          "requirements": {
+            "flags_all": ["carrying_towels"],
+            "flags_not": ["offered_towels"]
+          },
+          "effects": {
+            "set_flags": ["got_slime", "offered_towels"],
+            "clear_flags": ["carrying_towels"]
+          }
+        },
+        {
+          "command": "pull blanket",
+          "result_text": "You reach forward and attempt to pull off the blanket from the bed. As you grasp the fabric, it starts to become brittle and break into ash. The corpse beneath is rotting and sticks to the fabric as it is pulled away. The flesh appears simultaneously melted and ashen. You look up to the figure and see it gone.",
+          "forced_ending": "saw_too_much"
+        },
+        {
+          "command": "back away",
+          "result_text": "You back toward the door without turning around. The floor clings to your shoes like a tongue. When you finally stumble into the hall, something slick has been pressed into your palm.",
+          "effects": {
+            "set_flags": ["got_slime"]
+          },
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "slime",
+      "intro_text": "As the slime drips through your fingers you find a bloody ‘Do Not Disturb’ sign in your hand. The door creaks open behind you, inviting you to leave. The message is clear: Leave and don’t come back.",
+      "actions": [
+        {
+          "command": "leave",
+          "result_text": "You step into the hall. The carpet swallows each drop before it lands. At the far end, an elevator is waiting with its doors already open.",
+          "ends_scene": true
+        },
+        {
+          "command": "demand a tip",
+          "result_text": "You tell the room that service is not free. Something small slides through the slime and taps against your shoe. A brass office key lies there, wet and shining.",
+          "requirements": {
+            "flags_all": ["asserted_dominance"],
+            "flags_not": ["took_office_key"]
+          },
+          "effects": {
+            "set_flags": ["took_office_key"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "hang sign",
+          "result_text": "You hook the bloody sign back onto the handle. The sobbing stops at once. The hallway straightens itself into clean quiet lines, as though the room has been satisfied for now.",
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "night_desk",
+      "intro_text": "The elevator does not move, but when the doors close and open again the hallway has changed. Where the ice machine should be sits a second front desk, complete with brass bell, house phone, and an open ledger already turned to tonight's page. Room 404 is listed three times in the same careful handwriting.",
+      "actions": [
+        {
+          "command": "check ledger",
+          "result_text": "You flip backward through the ledger. Every night has the same request. The handwriting changes every few pages, then slowly becomes yours.",
+          "requirements": {
+            "flags_all": ["saw_404_repeat_request"]
+          }
+        },
+        {
+          "command": "read ledger",
+          "result_text": "At first the repeated entries look obsessive. Then you notice the dates. The same request has been written down every night by a long parade of increasingly similar hands.",
+          "requirements": {
+            "flags_not": ["saw_404_repeat_request"]
+          }
+        },
+        {
+          "command": "answer phone",
+          "result_text": "You lift the receiver. Your own voice, thin and far away, asks for fresh towels in room 404. Before you can answer, the line goes dead."
+        },
+        {
+          "command": "unlock office",
+          "result_text": "The brass key fits a narrow door behind the duplicate desk. Inside are employee files arranged by start date. Yours is already on top, clipped to tomorrow's schedule.",
+          "requirements": {
+            "flags_all": ["took_office_key"]
+          }
+        },
+        {
+          "command": "ring bell",
+          "result_text": "The bell answers with a soft, pleased note. Somewhere behind the false wall, a time clock comes to life.",
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "service_decision",
+      "intro_text": "A panel in the wall slides aside and reveals a service counter tucked behind the duplicate desk. A time clock hangs beside the register. The brass bell waits on the counter. The hotel, for the first time all night, seems to be waiting for your decision.",
+      "actions": [
+        {
+          "command": "clock in",
+          "result_text": "You touch the time clock. It stamps a card before you can feed one in, printing your name in tidy red ink.",
+          "effects": {
+            "set_flags": ["accepted_shift"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "ring bell",
+          "result_text": "You strike the bell with one finger. The note is sharp, pleased, and far too loud for something that small.",
+          "requirements": {
+            "flags_all": ["asserted_dominance"]
+          },
+          "effects": {
+            "set_flags": ["rang_bell"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "say housekeeping",
+          "result_text": "You announce yourself the way you should have from the start. Somewhere deep in the walls, a lock clicks open.",
+          "requirements": {
+            "flags_all": ["knocked_before_entering"]
+          },
+          "effects": {
+            "set_flags": ["asked_nicely"]
+          },
+          "ends_scene": true
+        },
+        {
+          "command": "ask permission",
+          "result_text": "You ask, one more time, whether you may proceed. The lights warm by a fraction. For the first time all night, the hotel seems willing to answer.",
+          "requirements": {
+            "flags_all": ["asked_to_come_in"]
+          },
+          "effects": {
+            "set_flags": ["asked_nicely"]
+          },
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "late_setup_shift",
+      "intro_text": "The register drawer slides open. Inside are room keys, a stack of comment cards, and tomorrow's staffing sheet. Your name is already printed beside NIGHT AUDIT.",
+      "requirements": {
+        "flags_all": ["accepted_shift"]
+      },
+      "actions": [
+        {
+          "command": "read staffing sheet",
+          "result_text": "There is no next shift listed after yours. The schedule simply loops back to tonight."
+        },
+        {
+          "command": "take master key",
+          "result_text": "The master key is heavier than it looks. The tag reads all rooms all floors.",
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "late_setup_bell",
+      "intro_text": "The bell's echo brings every door in the hotel an inch open at once. In the register drawer sits a manager's jacket, still warm at the shoulders, and a ledger tab marked complaints.",
+      "requirements": {
+        "flags_all": ["rang_bell"]
+      },
+      "actions": [
+        {
+          "command": "read complaints",
+          "result_text": "Every complaint is about room 404. Every resolution is signed by someone whose handwriting becomes yours halfway down the page."
+        },
+        {
+          "command": "put on jacket",
+          "result_text": "The jacket fits without negotiation. Something in the hotel straightens, waiting for orders.",
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "late_setup_polite",
+      "intro_text": "A narrow opening slides open beneath the register and feeds out a single slip of paper like a receipt. At the top it reads service completed. At the bottom is a signature line waiting for yours.",
+      "requirements": {
+        "flags_all": ["asked_nicely"]
+      },
+      "actions": [
+        {
+          "command": "read slip",
+          "result_text": "The itemized charge is simple: towels one set. disturbance minimal. witness one."
+        },
+        {
+          "command": "sign slip",
+          "result_text": "You sign. The ink dries instantly. Somewhere nearby, an elevator arrives with a gentle ding.",
+          "ends_scene": true
+        }
+      ]
+    },
+    {
+      "id": "climax_shift",
+      "intro_text": "The elevator doors open directly onto room 404. Inside, the room is clean now. The bed is made. The shadow from the chair is behind the front desk instead, wearing your face with professional concentration. It slides the night ledger toward you.",
+      "requirements": {
+        "flags_all": ["accepted_shift"]
+      },
+      "actions": [
+        {
+          "command": "sign ledger",
+          "result_text": "You take the pen and quickly sign the ledger.",
+          "forced_ending": "night_clerk_ending"
+        },
+        {
+          "command": "refuse shift",
+          "result_text": "You slide the ledger back across the desk. The other you looks almost disappointed.",
+          "forced_ending": "inventory_ending"
+        }
+      ]
+    },
+    {
+      "id": "climax_manager",
+      "intro_text": "Room 404 and the lobby have finally agreed to occupy the same space. Beds line the walls like waiting-room chairs. The shadow stands in the center of the room, attentive now, as if expecting instruction from management.",
+      "requirements": {
+        "flags_all": ["rang_bell"]
+      },
+      "actions": [
+        {
+          "command": "give orders",
+          "result_text": "You tell the room to clean itself up. The walls pull tight. The figure lowers its head.",
+          "forced_ending": "manager_ending"
+        },
+        {
+          "command": "unlock side door",
+          "result_text": "The brass key finds a hidden keyhole in the wall and turns with wet reluctance. Cold morning air spills through the opening.",
+          "requirements": {
+            "flags_all": ["took_office_key"]
+          },
+          "forced_ending": "checked_out_ending"
+        }
+      ]
+    },
+    {
+      "id": "climax_checkout",
+      "intro_text": "The ding leads you to the lobby doors. On the other side isn't the street but room 404 again, neat and quiet. The bed is turned down like someone is expecting you. A folded checkout envelope with your name on it sits on the pillow.",
+      "requirements": {
+        "flags_all": ["asked_nicely"]
+      },
+      "actions": [
+        {
+          "command": "open envelope",
+          "result_text": "Inside is a clean white card with a single stamped line: outstanding service item."
+        },
+        {
+          "command": "accept checkout",
+          "result_text": "Inside is a stamped receipt: request fulfilled. The hallway beyond the room brightens into morning.",
+          "requirements": {
+            "flags_all": ["set_down_towels"]
+          },
+          "forced_ending": "checked_out_ending"
+        },
+        {
+          "command": "accept checkout",
+          "result_text": "Inside is a stamped receipt: delivery attempted, enthusiasm noted. The hallway beyond the room brightens into morning.",
+          "requirements": {
+            "flags_all": ["offered_towels"]
+          },
+          "forced_ending": "checked_out_ending"
+        },
+        {
+          "command": "deliver towels",
+          "result_text": "You set the towels on the readily made bed. The envelope seals itself shut.",
+          "requirements": {
+            "flags_all": ["carrying_towels"]
+          },
+          "forced_ending": "checked_out_ending"
+        },
+        {
+          "command": "sign in instead",
+          "result_text": "There is a line at the bottom for your name. You sign it before you can think better of it.",
+          "forced_ending": "night_clerk_ending"
+        },
+        {
+          "command": "leave envelope closed",
+          "result_text": "You leave the envelope untouched. Something behind you decides that counts as refusal.",
+          "forced_ending": "inventory_ending"
+        }
+      ]
+    },
+    {
+      "id": "quiet_shift_ending",
+      "intro_text": "You stay at the desk and finish the shift without answering the call. At dawn, the manager asks why room 404 never received its towels, and then says you're fired for not doing your job. - Ending: Capitalism."
+    },
+    {
+      "id": "refuse_to_disturb_ending",
+      "intro_text": "You leave the sign alone and keep your distance. By midnight, the sobbing has stopped and the elevator is working again. When you clock out, the request log says room 404 was handled, but you never saw who did it. - Ending: Do Not Disturb."
+    },
+    {
+      "id": "saw_too_much",
+      "intro_text": "In a panic you make your way towards the door but find it bolted shut. The figure appears behind you and gently places a cold hand upon your shoulder. You feel your flesh and start to crumble under its own weight as it slowly turns to ash. You’ve seen too much. You watch as your body is very slowly blown away, eventually consuming your entire body. Beside the pile of ash resets the towels that are slowly consumed by the darkness. - Ending: You've seen too much."
+    },
+    {
+      "id": "night_clerk_ending",
+      "intro_text": "By morning the lobby is spotless. You are already behind the desk, uniform pressed, handwriting improved. At 11:20 p.m. the bell chimes and Room 404 requests fresh towels again. Your hand reaches for the log before the sound has finished ringing. - Ending: night clerk."
+    },
+    {
+      "id": "checked_out_ending",
+      "intro_text": "The front doors finally open to the parking lot and a gray morning. You leave the hotel with a stamped receipt in your pocket and the feeling that you were checked out instead of paid. A week later, you pass the hotel at 11:20 p.m. and see someone new behind the desk. Inside, the bell rings and room 404 asks for fresh towels again. - Ending: checked out."
+    },
+    {
+      "id": "manager_ending",
+      "intro_text": "By sunrise the hotel is quieter than it has any right to be. Complaints stop. The sobbing stops. Guests lower their eyes when they pass the desk. Your name is added to the brass plaque in the lobby sometime before noon, though no one installs it while you're looking. The Millon Hotel has a new night manager. - Ending: promotion."
+    },
+    {
+      "id": "inventory_ending",
+      "intro_text": "You do not get to quit. The next time anyone opens the linen closet, the towels are stacked a little too neatly and one bundle has fingers in it. The hotel remains spotless. - Ending: inventory."
+    }
+  ]
+}
